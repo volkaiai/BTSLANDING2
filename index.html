@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BitTradeScanner: the crypto market, minted in gold</title>
+  <meta name="description" content="A cinematic journey through the live crypto market: prices, market caps, heatmap, movers, sentiment, futures and Bitcoin ETF flows.">
+  <meta name="theme-color" content="#0a0603">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="loading">
+  <a class="skip" href="#derivatives">Skip to the market table</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="matte" aria-hidden="true"><i></i><i></i></div>
+  <div id="loader" role="status"><p>Striking the coins</p><span><i></i></span></div>
+
+  <header class="bar">
+    <a class="logo" href="#top" aria-label="BitTradeScanner, back to the start"><img src="https://bittradescanner.com/Logo/LogoBTS_H.png" alt="BitTradeScanner" width="150" height="56"></a>
+    <nav aria-label="Scenes"><a href="#coins">Coins</a><a href="#treasury">Market cap</a><a href="#heatmap">Heatmap</a><a href="#movers">Movers</a><a href="#sentiment">Sentiment</a><a href="#board">Futures</a><a href="#etf">ETF flows</a></nav>
+    <div class="acct"><a href="https://bittradescanner.com/signin">Log in</a><a class="btn" href="https://bittradescanner.com/signup">Sign up</a></div>
+  </header>
+
+  <main>
+    <section id="top" class="shot" style="--len:380vh"><div class="pin">
+      <div class="cap title" data-from="-1" data-to=".2">
+        <h1>The crypto market, minted in gold</h1>
+        <p>A film made of live prices. Every coin, ingot and flame you are about to see is real market data.</p>
+        <div class="acts"><button type="button" class="btn big" id="play">Play the film</button><span>or scroll at your own pace</span></div>
+      </div>
+      <div class="cap coin right" data-from=".34" data-to=".8"><h2>Bitcoin</h2><p class="price" data-v="btcp">--</p><p class="chg" data-v="btcc">--</p><div id="spark"></div><p>The last 72 hours</p></div>
+    </div></section>
+
+    <section id="coins" class="shot" style="--len:900vh"><h2 class="sr">Leading coins</h2><div class="pin" id="cast"></div></section>
+
+    <section id="treasury" class="shot" style="--len:380vh"><div class="pin">
+      <div class="cap low" data-from="-.05" data-to="1.1"><h2>Every coin on this floor is worth $1 billion</h2>
+        <p>Together they make <b data-v="mcap">--</b>, the value of all crypto. Bitcoin alone is <b data-v="btcd">--</b> of the pile, and Ethereum is <b data-v="ethd">--</b>. In the past day, <b data-v="vol">--</b> changed hands.</p></div>
+    </div></section>
+
+    <section id="heatmap" class="shot" style="--len:420vh"><div class="pin">
+      <div class="cap mid" data-from="-.05" data-to="1.1"><h2>Forty markets, cast as ingots</h2>
+        <p>Emerald is up over 24 hours, ruby is down. Wider bars trade more. Point at a bar, or tap it, for its figures.</p>
+        <fieldset class="seg" id="heatSeg"><legend>Bar height shows</legend><button type="button" data-k="oi" aria-pressed="true">Open interest</button><button type="button" data-k="vol" aria-pressed="false">Volume</button><button type="button" data-k="change" aria-pressed="false">Change</button></fieldset></div>
+    </div></section>
+
+    <section id="movers" class="shot" style="--len:520vh"><div class="pin">
+      <div class="cap upper" data-from="-.05" data-to=".48"><h2>Winners leave the fire</h2><ol class="list" id="upList"></ol></div>
+      <div class="cap upper" data-from=".55" data-to="1.1"><h2>Losers go under</h2><ol class="list" id="downList"></ol></div>
+      <fieldset class="seg window cap" id="winSeg" data-from="-.05" data-to="1.1"><legend>Change over</legend><button type="button" data-k="5m" aria-pressed="false">5m</button><button type="button" data-k="30m" aria-pressed="false">30m</button><button type="button" data-k="4h" aria-pressed="false">4h</button><button type="button" data-k="12h" aria-pressed="false">12h</button><button type="button" data-k="24h" aria-pressed="true">24h</button></fieldset>
+    </div></section>
+
+    <section id="sentiment" class="shot" style="--len:300vh"><div class="pin">
+      <div class="cap dial" data-from="-.05" data-to="1.05"><h2 id="moodWord">Fear and greed</h2><p id="moodText"></p>
+        <label class="sr" for="mood">Fear and Greed value</label><input id="mood" type="range" min="0" max="100" value="50"><div class="ends" aria-hidden="true"><span>Fear</span><span>Turn the dial</span><span>Greed</span></div>
+        <button type="button" id="moodReset" hidden>Back to today’s reading</button></div>
+    </div></section>
+
+    <section id="board" class="shot" style="--len:340vh"><h2 class="sr">Futures board</h2><div class="pin">
+      <dl class="cap vitals" data-from=".3" data-to="1.2">
+        <div><dt>BTC open interest</dt><dd data-v="oi">--</dd></div><div><dt>BTC funding</dt><dd data-v="funding">--</dd></div><div><dt>BTC accounts long</dt><dd data-v="ls">--</dd></div><div><dt>Average hourly RSI</dt><dd data-v="rsi">--</dd></div><div><dt>Coins up today</dt><dd data-v="breadth">--</dd></div></dl>
+    </div></section>
+
+    <section id="derivatives">
+      <div class="ledger">
+        <div class="head"><h2>The full ledger</h2><p id="feed" role="status">Connecting to live feeds</p></div>
+        <div class="tools"><div class="seg" id="mktSeg" role="group" aria-label="Market"><button type="button" data-k="perp" aria-pressed="true">Futures</button><button type="button" data-k="spot" aria-pressed="false">Spot</button></div><input type="search" id="find" placeholder="Find a coin" aria-label="Find a coin" autocomplete="off"></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Market table"><table id="grid"><thead></thead><tbody></tbody></table></div>
+        <button type="button" class="btn ghost" id="more">Show more coins</button>
+      </div>
+    </section>
+
+    <section id="etf" class="shot" style="--len:400vh"><div class="pin">
+      <div class="cap top" data-from="-.05" data-to="1.1"><h2>The ETF vault</h2><p id="etfNote"></p><button type="button" class="btn ghost" id="etfOpen">View flows by fund</button></div>
+    </div></section>
+
+    <section id="join" class="shot" style="--len:260vh"><div class="pin">
+      <div class="cap end" data-from=".1" data-to="2"><h2>Your market is waiting</h2><div class="acts"><a class="btn big" href="https://bittradescanner.com/signup">Sign up</a><a class="btn ghost big" href="https://bittradescanner.com/signin">Log in</a></div>
+        <footer>Live market information is for informational purposes only and is not financial advice. Prices from Binance and Bybit, market caps from CoinLore, sentiment from Alternative.me, ETF flows from xoomar.com.</footer></div>
+    </div></section>
+  </main>
+
+  <div class="reel"><button type="button" id="playBtn">Play</button><div class="track" aria-hidden="true"><i id="head"></i></div><button type="button" id="soundBtn" aria-pressed="false">Sound off</button></div>
+  <dialog id="etfDialog" aria-labelledby="etfH"><div class="head"><h2 id="etfH">Daily flows by fund</h2><form method="dialog"><button class="btn ghost">Close</button></form></div><div class="scroll" tabindex="0"><table id="etfGrid"></table></div></dialog>
+  <div id="tip" class="tip" aria-hidden="true"></div>
+</body>
+</html>
