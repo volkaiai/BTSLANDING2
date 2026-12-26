@@ -69,10 +69,11 @@ export const lens = {
     gl_FragColor=vec4(s/w,1.); }`,
 }
 export const grade = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uHeat: { value: 0 }, uFlash: { value: 0 } }, vertexShader: FS,
-  fragmentShader: `varying vec2 vUv; uniform sampler2D tDiffuse; uniform float uTime,uHeat,uFlash; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uHeat: { value: 0 }, uFlash: { value: 0 }, tRay: { value: null }, uL: { value: new THREE.Vector2() }, uRay: { value: 0 } }, vertexShader: FS,
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tDiffuse; uniform float uTime,uHeat,uFlash,uRay; uniform sampler2D tRay; uniform vec2 uL; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
   void main(){ vec2 q=vUv-.5; vec2 u=vUv+uHeat*vec2(sin(vUv.y*26.+uTime*2.),cos(vUv.x*22.+uTime*1.6))*.0017; float r=dot(q,q); vec2 ca=q*r*.009;
     vec3 c=vec3(texture2D(tDiffuse,u+ca).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-ca).b);
     vec3 st=vec3(0.); for(int i=1;i<9;i++){ float o=float(i)*.013; vec3 a=texture2D(tDiffuse,u+vec2(o,0.)).rgb,b=texture2D(tDiffuse,u-vec2(o,0.)).rgb; float k=1.-float(i)/9.; st+=(smoothstep(.93,1.,min(a.r,a.g))*a+smoothstep(.93,1.,min(b.r,b.g))*b)*k; } c+=st*vec3(1.,.72,.4)*.045;
+    if(uRay>.01){ vec2 dl=(uL-vUv)/10.; vec2 p=vUv+dl*h(vUv*vec2(1920.,1080.)); vec3 g=vec3(0.); float w=1.; for(int i=0;i<9;i++){ g+=min(texture2D(tRay,p).rgb,vec3(3.))*w; w*=.9; p+=dl; } g/=9.; c+=(1.-c)*(1.-exp(-g*vec3(1.,.8,.52)*uRay*1.5)); }
     c=mix(c,c*c*(3.-2.*c),.3); c*=vec3(1.02,1.,.965); c*=1.-smoothstep(.14,.62,r)*.62; c+=uFlash*vec3(1.,.86,.6); c+=(h(vUv*vec2(1920.,1080.)+fract(uTime))-.5)*.03; gl_FragColor=vec4(c,1.); }`,
 }

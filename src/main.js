@@ -20,13 +20,13 @@ S.spot = null
 let world = null, ledgerSeen = false
 
 /* Captions */
-$('#cast').innerHTML = CAST.map((c, i) => `<div class="cap coin${i % 2 ? ' flip' : ''}" data-from="${((i + 0.12) / 6).toFixed(3)}" data-to="${((i + 0.86) / 6).toFixed(3)}" data-sym="${c}"></div>`).join('')
+$('#cast').innerHTML = CAST.map((c, i) => `<div class="cap coin${i % 2 ? ' flip' : ''}" data-from="${(((i + 0.14) / 6) * 0.8).toFixed(3)}" data-to="${(((i + 0.86) / 6) * 0.8).toFixed(3)}" data-sym="${c}"></div>`).join('') + '<div class="cap gate" data-from=".835" data-to=".935"><h2>Behind this door, <span data-v="mcap2">--</span></h2></div>'
 function captions() {
   for (const e of $$('[data-sym]')) { const p = S.perps.find((q) => q.sym === e.dataset.sym); if (p) e.innerHTML = `<h3 class="sr">${esc(p.sym)}</h3><h2>${esc(p.sym === 'BNB' ? 'BNB' : p.name)}</h2><p class="price">${usd(p.price)}</p><p class="chg ${tone(p.ch24)}">${pct(p.ch24)} today</p><dl><div><dt>Market cap</dt><dd>${big(p.mcap)}</dd></div><div><dt>24h futures volume</dt><dd>${big(p.vol)}</dd></div></dl>` }
 }
 function numbers() {
   const b = S.perps.find((p) => p.sym === 'BTC')
-  put('btcd', S.global.btcd.toFixed(1) + '%'); put('ethd', S.global.ethd.toFixed(1) + '%'); put('mcap', big(S.global.mcap)); put('vol', big(S.global.vol))
+  put('btcd', S.global.btcd.toFixed(1) + '%'); put('ethd', S.global.ethd.toFixed(1) + '%'); put('mcap', big(S.global.mcap)); put('mcap2', big(S.global.mcap).replace('T', ' trillion')); put('vol', big(S.global.vol))
   if (b) { put('btcp', usd(b.price)); put('btcc', pct(b.ch24) + ' today'); $('[data-v=btcc]').className = 'chg ' + tone(b.ch24); put('oi', big(b.oi)); put('funding', pct(b.funding, 4)) }
   put('ls', S.ls.toFixed(1) + '%'); put('rsi', S.avgRsi.toFixed(1)); put('breadth', Math.round((S.perps.filter((p) => p.ch24 > 0).length / S.perps.length) * 100) + '%')
   const c = S.candles.map((k) => k.c), lo = Math.min(...c), hi = Math.max(...c)
@@ -134,7 +134,8 @@ const end = () => document.documentElement.scrollHeight - innerHeight
 function sound(v) { score.toggle(v); $('#soundBtn').textContent = score.on ? 'Sound on' : 'Sound off'; $('#soundBtn').setAttribute('aria-pressed', score.on) }
 function start() { if (scrollY > end() - 40) scrollTo({ top: 0, behavior: 'instant' }); playing = true; reelY = scrollY; document.body.classList.add('playing'); $('#playBtn').textContent = 'Pause' }
 function stop() { if (!playing) return; playing = false; document.body.classList.remove('playing'); $('#playBtn').textContent = 'Play' }
-$('#play').addEventListener('click', () => { sound(true); start() }); $('#playBtn').addEventListener('click', () => (playing ? stop() : start())); $('#soundBtn').addEventListener('click', () => sound())
+world?.onCue((k) => { score.hit(k); if (k === 'strike') document.body.classList.add('struck') }); if (!world) document.body.classList.add('struck')
+$('#play').addEventListener('click', () => { sound(true); world?.strike(); score.hit('strike'); setTimeout(start, 1400) }); $('#playBtn').addEventListener('click', () => (playing ? stop() : start())); $('#soundBtn').addEventListener('click', () => sound())
 addEventListener('wheel', stop, { passive: true }); addEventListener('touchmove', stop, { passive: true })
 addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', 'Escape', 'Tab'].includes(e.key)) stop() })
 $$('.bar a[href^="#"]').forEach((a) => a.addEventListener('click', stop))
@@ -157,6 +158,7 @@ function stage() {
   const lr = ledger.getBoundingClientRect(); document.body.classList.toggle('reading', lr.top < 0 && lr.bottom > innerHeight * 0.5)
   $('#head').style.transform = `scaleX(${scrollY / Math.max(end(), 1)})`
   if (!ledgerSeen && ledger.getBoundingClientRect().top < innerHeight * 1.5) { ledgerSeen = true; table() }
+  let id = 'top'; for (const [e, q] of rects) if (q.top < innerHeight * 0.5) id = e.id; score.scene(id)
   let cur = null; navs.forEach((a) => { if ($(a.hash).getBoundingClientRect().top < innerHeight * 0.4) cur = a }); navs.forEach((a) => (a === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
 }
 let rz, lw = innerWidth; const relayout = () => { clearTimeout(rz); rz = setTimeout(() => { world?.layout(); if (Math.abs(innerWidth - lw) > 40) { lw = innerWidth; world?.setHeat(S.perps); numbers(); movers() } }, 120) }

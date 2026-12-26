@@ -106,7 +106,7 @@ export const smallCoin = (seg = 36) => mergeGeometries([body(seg, 0.2, false), n
 
 export const METAL = {
   BTC: { color: '#ffb638' }, ETH: { color: '#c9d4ee' }, BNB: { color: '#ffd24a' }, SOL: { color: '#d9c8ff', iridescence: true }, XRP: { color: '#8d9aa6', rough: 0.42 },
-  DOGE: { color: '#d99a52', rough: 0.6 }, ADA: { color: '#4f86ff' }, USDT: { color: '#48c79c' }, USDC: { color: '#5a9cff' }, TRX: { color: '#ff5a4a' }, HYPE: { color: '#8ff0d6' }, OTHER: { color: '#b88a5a' }, GOLD: { color: '#ffbd45' }, RUBY: { color: '#e8563c' },
+  DOGE: { color: '#d99a52', rough: 0.6 }, ADA: { color: '#86aeff' }, USDT: { color: '#48c79c' }, USDC: { color: '#5a9cff' }, TRX: { color: '#ff5a4a' }, HYPE: { color: '#8ff0d6' }, OTHER: { color: '#b88a5a' }, GOLD: { color: '#ffbd45' }, RUBY: { color: '#e8563c' },
 }
 
 /* A black studio with softboxes: what makes metal look like metal. */

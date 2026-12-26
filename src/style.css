@@ -97,3 +97,14 @@ dialog{margin:auto;width:min(60rem,94vw);max-height:86vh;background:#120a04;colo
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .reading .bar{background:#0a0502;border-bottom:1px solid #4a3216}.reading .reel{left:0;right:0;bottom:0;padding:.5rem var(--pad);background:#0a0502;border-top:1px solid #4a3216}
+
+/* The two title cards are cast in foil, and catch the light once */
+.foil h1,.foil h2{background:linear-gradient(100deg,#ffe9bd 0 38%,#fffdf5 47% 50%,#ffc65c 58%,#ffe9bd 74%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 18px rgb(0 0 0/.75))}
+.foil.on h1,.foil.on h2{animation:sheen 2.6s .5s both cubic-bezier(.3,0,.2,1)}@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+body:not(.struck) .title{opacity:0;visibility:hidden;filter:blur(10px);transform:none}
+.gate{inset:auto 0 12vh;text-align:center;padding-inline:var(--pad)}.gate span{color:var(--gold)}
+@media (max-width:760px){.gate{bottom:5.4rem}}
+.foil h1,.foil h2{padding-bottom:.18em;margin-bottom:-.18em}
+/* A soft shade so the mover lists stay readable when a lava fall passes behind them */
+#movers .upper::before{content:"";position:absolute;z-index:-1;inset:-2rem -4rem -2.5rem -6rem;background:radial-gradient(closest-side,rgb(10 4 1/.78),rgb(10 4 1/.55) 60%,transparent)}
+.title .btn + *{color:var(--ivory);text-shadow:0 0 6px #000,0 0 14px #000,0 1px 3px #000}
