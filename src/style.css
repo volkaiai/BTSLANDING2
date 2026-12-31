@@ -85,7 +85,7 @@ dialog{margin:auto;width:min(60rem,94vw);max-height:86vh;background:#120a04;colo
 
 @media (max-width:1080px){.bar nav{display:none}.bar{justify-content:space-between}}
 @media (max-width:760px){
-  .bar{padding-block:.7rem}.logo img{height:42px}.acct>a:first-child{display:none}
+  .bar{padding-block:.7rem}.logo img{height:42px}.bar{gap:.6rem}.acct{gap:.5rem}.acct>a:first-child{font:650 .95rem/1 var(--sans);padding:.75rem .9rem;border:1px solid #c5975099;border-radius:99px;background:rgb(20 11 3/.72)}.acct .btn{padding:.75rem .95rem}
   .shot .pin::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgb(6 3 1/.86) 46%);z-index:-1}
   .title,.coin,.coin.flip,.low,.mid,.upper,.top{left:var(--pad);right:var(--pad);top:auto;bottom:5.4rem;translate:none;max-width:none;text-align:left}
   .coin.flip dl{justify-content:flex-start}.coin.flip p{margin-left:0}.cap p{font-size:1rem;margin-top:.7rem}.coin .price{font-size:2rem}.coin dl{gap:1.4rem;margin-top:.8rem}
@@ -108,3 +108,4 @@ body:not(.struck) .title{opacity:0;visibility:hidden;filter:blur(10px);transform
 /* A soft shade so the mover lists stay readable when a lava fall passes behind them */
 #movers .upper::before{content:"";position:absolute;z-index:-1;inset:-2rem -4rem -2.5rem -6rem;background:radial-gradient(closest-side,rgb(10 4 1/.78),rgb(10 4 1/.55) 60%,transparent)}
 .title .btn + *{color:var(--ivory);text-shadow:0 0 6px #000,0 0 14px #000,0 1px 3px #000}
+@media (max-width:360px){.logo img{height:32px}.acct{gap:.35rem}.acct>a:first-child,.acct .btn{font-size:.875rem;padding:.75rem .7rem}}
